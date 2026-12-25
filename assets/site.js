@@ -160,6 +160,83 @@
     });
   }
 
+  /* The three things to play with. */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function whenSeen(element, run) {
+    if (calm || !('IntersectionObserver' in window)) return;
+    var watcher = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { watcher.disconnect(); run(); }
+    }, { threshold: 0.6 });
+    watcher.observe(element);
+  }
+  function glide(range, from, to, ms) {
+    var begin = null, stopped = false;
+    ['pointerdown', 'keydown'].forEach(function (name) { range.addEventListener(name, function () { stopped = true; }); });
+    requestAnimationFrame(function tick(now) {
+      if (stopped) return;
+      if (begin === null) begin = now;
+      var k = Math.min(1, (now - begin) / ms);
+      range.value = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      range.dispatchEvent(new Event('input'));
+      if (k < 1) requestAnimationFrame(tick);
+    });
+  }
+  function fill(range) { range.style.setProperty('--at', (range.value - range.min) / (range.max - range.min) * 100 + '%'); }
+
+  document.querySelectorAll('[data-teu]').forEach(function (box) {
+    var range = box.querySelector('input'), ring = box.querySelector('.ring'), round = 2 * Math.PI * 150;
+    function draw() {
+      var n = Number(range.value), km = n * 6.058 / 1000, part = km / 40075;
+      box.querySelector('[data-km]').textContent = Math.round(km).toLocaleString('en-GB');
+      box.querySelector('[data-pct]').textContent = Math.round(part * 100);
+      box.querySelector('[data-n]').textContent = n.toLocaleString('en-GB');
+      ring.style.strokeDashoffset = round * (1 - part); fill(range);
+    }
+    range.addEventListener('input', draw); draw();
+    whenSeen(box, function () { glide(range, 0, 3000000, 2200); });
+  });
+
+  document.querySelectorAll('[data-floors]').forEach(function (box) {
+    var range = box.querySelector('input'), views = Array.from(box.querySelectorAll('[data-floor]'));
+    function draw() {
+      var at = Math.round(range.value), floor = views[at].dataset.floor;
+      views.forEach(function (view, i) { view.classList.toggle('on', i === at); });
+      box.querySelector('[data-storey]').textContent = floor;
+      range.setAttribute('aria-valuetext', 'Storey ' + floor); fill(range);
+    }
+    range.addEventListener('input', draw); draw();
+    whenSeen(box, function () {
+      views.forEach(function (view) { view.loading = 'eager'; });
+      Promise.all(views.map(function (view) { return view.decode().catch(function () {}); })).then(function () {
+        if (range.value === '0') glide(range, 0, views.length - 1, 3600);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-proof]').forEach(function (box) {
+    var claims = Array.from(box.querySelectorAll('.claim')), why = box.querySelector('.proof-why');
+    var score = box.querySelector('.proof-score'), reset = box.querySelector('[data-reset]');
+    claims.forEach(function (claim) {
+      claim.dataset.was = claim.textContent;
+      claim.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); claim.click(); }
+      });
+      claim.addEventListener('click', function () {
+        if (claim.classList.contains('fixed')) return;
+        claim.classList.add('fixed'); claim.textContent = claim.dataset.fix;
+        why.textContent = claim.dataset.why;
+        var done = claims.filter(function (c) { return c.classList.contains('fixed'); }).length;
+        score.textContent = done === 3 ? 'All three fixed. Ready to publish.' : done + ' of 3 fixed';
+        box.classList.toggle('done', done === 3); reset.hidden = done === 0;
+      });
+    });
+    reset.addEventListener('click', function () {
+      claims.forEach(function (c) { c.classList.remove('fixed'); c.textContent = c.dataset.was; });
+      why.textContent = 'Nothing checked yet.'; score.textContent = '0 of 3 fixed';
+      box.classList.remove('done'); reset.hidden = true; claims[0].focus();
+    });
+  });
+
   /* An unavailable thumbnail leaves a locally rendered title cover in place. */
   document.querySelectorAll('.project-cover img').forEach(function (img) {
     img.addEventListener('error', function () { img.hidden = true; });

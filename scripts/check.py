@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 import sys
-from build import DOMAIN
+from build import DOMAIN, WORK
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -68,7 +68,7 @@ def normal(text):
     text = re.sub(r"\s+([,.;:!?’‘])", r"\1", text)
     return text
 
-names = ["index.html", "videography/index.html", "photography/index.html"]
+names = ["index.html", "videography/index.html", "photography/index.html"] + [f'work/{w["slug"]}/index.html' for w in WORK]
 pages = {name: Page((ROOT / name).read_text(encoding="utf-8")) for name in names}
 for name, page in pages.items():
     check(page.h1s == 1, f"{name}: expected one H1")
@@ -102,13 +102,14 @@ videos = json.loads((ROOT / "content/videos.json").read_text())
 photos = json.loads((ROOT / "content/photographs.json").read_text())
 home_text = normal(" ".join(pages["index.html"].words))
 video_text = normal(" ".join(pages["videography/index.html"].words))
-for key in ("name", "eyebrow", "tagline", "level", "role", "description", "aside", "contactTitle", "email"):
+for key in ("name", "headline", "intro", "email", "contactTitle", "contactText"):
     check(normal(home[key]) in home_text, f"Home wording missing: {key}")
-for item in home["services"] + home["experience"]:
-    for key in ("title", "description"):
-        check(normal(item[key]) in home_text, f"Home wording missing: {item[key]}")
-for value in home["skills"] + home["qualifications"] + list(home["easterEgg"].values()):
-    check(normal(value) in home_text, f"Home wording missing: {value}")
+for job in home["experience"]:
+    for key in ("dates", "title", "role", "text"):
+        check(normal(job[key]) in home_text, f"Home wording missing: {job[key]}")
+for w in WORK:
+    text = normal(" ".join(pages[f'work/{w["slug"]}/index.html'].words))
+    check(normal(w["title"]) in home_text and normal(w["title"]) in text, f"Case study title missing: {w['slug']}")
 for video in videos:
     check(normal(video["title"]) in video_text, f"Missing video title: {video['title']}")
     check(normal(video["description"]) in video_text, f"Missing video description: {video['title']}")

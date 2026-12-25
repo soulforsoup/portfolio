@@ -1,77 +1,9 @@
 {
-  "name": "justin tan",
-  "eyebrow": "an amalgation",
-  "tagline": "I create videos, photos, write articles and design websites.",
-  "level": "Lv. 28",
-  "role": "Content Creator",
-  "description": "Description: This human found a passion in the art of video creation at a really young age. Ever since then, he’s gone on a global crusade to conquer the realm of content creation.",
-  "aside": "Just kidding. Anyway, I love cheese.",
-  "services": [
-    {
-      "title": "Videography",
-      "description": "Weddings, corporate, multi-level marketing scams, etc",
-      "href": "videography/"
-    },
-    {
-      "title": "Photography",
-      "description": "My relatives keep asking me to take passport photos",
-      "href": "photography/"
-    },
-    {
-      "title": "Web Design",
-      "description": "Anyone else get frustrated when your code decides to stop working?",
-      "href": "#contact"
-    }
-  ],
-  "experience": [
-    {
-      "title": "PSA International",
-      "description": "I am part of a diverse and dynamic team of creatives in Group Corporate Affairs, PSA International’s public relations, corporate communications and internal/external branding arm.",
-      "url": "https://www.globalpsa.com/"
-    },
-    {
-      "title": "Goody Feed",
-      "description": "Responsible for conceptualizing and breathing life into new media projects, as well as refining the workflow and style of current projects to keep Goody Feed’s content fresh and competitive.",
-      "url": "https://www.facebook.com/goodyfeed/"
-    },
-    {
-      "title": "Freelance",
-      "description": "I’ve done a variety of work over the years as a videographer and photographer.",
-      "clients": [
-        {
-          "title": "GP Management",
-          "url": "https://gp-management.com/"
-        },
-        {
-          "title": "DBS Bank",
-          "url": "https://www.dbs.com.sg/index/default.page"
-        },
-        {
-          "title": "Dolby Singapore",
-          "url": "https://www.dolby.com/"
-        }
-      ]
-    },
-    {
-      "title": "Self-Employed",
-      "description": "I’ve done a variety of work over the years as a videographer and photographer."
-    }
-  ],
-  "easterEgg": {
-    "title": "Side Character",
-    "description": "I guess I should congratulate you for finding this hidden easter egg?"
-  },
-  "skills": [
-    "Videography",
-    "Photography",
-    "Writing",
-    "Web Design"
-  ],
-  "qualifications": [
-    "Bachelor of Communication (Professional Communication)",
-    "Diploma in Film, Sound & Video"
-  ],
-  "contactTitle": "Don't be shy",
+  "name": "Justin Tan",
+  "headline": "I tell a global port group’s stories. AI helps me check them.",
+  "intro": "I run globalpsa.com and its social channels at PSA International in Singapore, and I’m bringing AI into how the team writes, edits and checks.",
+  "description": "Justin Tan manages websites, articles, social media and video for PSA International in Singapore, and builds AI into how the team works.",
+  "role": "Assistant Manager, Group Corporate Affairs",
   "email": "justintmk@gmail.com",
   "socials": [
     {
@@ -79,12 +11,67 @@
       "url": "https://www.linkedin.com/in/justintmk/"
     },
     {
-      "title": "Vimeo",
-      "url": "https://vimeo.com/justintmk"
-    },
-    {
       "title": "YouTube",
       "url": "https://www.youtube.com/channel/UCejC7sMN5aRHB5NVRJvDwQg"
+    },
+    {
+      "title": "Vimeo",
+      "url": "https://vimeo.com/justintmk"
     }
-  ]
+  ],
+  "film": {
+    "title": "Video and live events",
+    "text": "At PSA I produce video messages for the Group CEO and senior management, and run media production for PSA Summits, SG60 events and global townhalls. These three are earlier commissioned films.",
+    "featured": [
+      "Cjnmwe_yygU",
+      "QmaVHV5YY5I",
+      "aGQMuOlGR9M"
+    ]
+  },
+  "experience": [
+    {
+      "dates": "2019 to now",
+      "title": "PSA International",
+      "role": "Assistant Manager, Group Corporate Affairs, since July 2024",
+      "text": "I manage our website, multimedia and digital channels, fact-check and publish more than 120 internal articles a year, and have trained teams across the group on AI tools and ethics. I joined as an Executive in 2019."
+    },
+    {
+      "dates": "2018 to 2019",
+      "title": "Hangry",
+      "role": "Freelance, @hangry.sg",
+      "text": "I grew a food community to more than 11,000 followers with an average engagement rate of about 11%, and ran social media and content for food and drink clients."
+    },
+    {
+      "dates": "2017 to 2019",
+      "title": "Goody Feed",
+      "role": "Digital Content Producer",
+      "text": "I guided a creative team making videos that drew millions of views, including branded work for the Singapore Police Force, Taobao, Grab and NTUC. I also wrote news and opinion pieces."
+    },
+    {
+      "dates": "2011 to 2019",
+      "title": "Freelance",
+      "role": "Videographer and film director",
+      "text": "I shot and edited for events and brands including The Podium Lounge at Formula 1, DBS Marina Regatta and Dolby Atmos. My short film Glitch was nominated for Best Sound Editing and Best Editing at NYFA in 2014."
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Communication (Professional Communication)",
+      "place": "RMIT University, 2016 to 2017"
+    },
+    {
+      "title": "Diploma in Film, Sound & Video",
+      "place": "Ngee Ann Polytechnic, 2011 to 2014"
+    }
+  ],
+  "about": [
+    "I started with a camera: film school, short films, weddings and brand work. Then came a digital content team, and then corporate affairs, where I’ve been since 2019.",
+    "These days I spend much of my time on how a communications team can use AI well: what it speeds up, what it can check, and what it gets wrong. I also love cheese."
+  ],
+  "easterEgg": {
+    "title": "Side character",
+    "text": "You found the acting credits: Jar of Hearts (2012), Present Perfect (2013) and Silver Ribbon (2013). I now stay behind the camera."
+  },
+  "contactTitle": "Don’t be shy",
+  "contactText": "If you’re hiring for communications, digital or AI work, or just want to talk about it, email me."
 }
