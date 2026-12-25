@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "globalpsa",
+    "title": "Running globalpsa.com",
+    "summary": "The website, the articles and the social posts that carry PSA’s news to the public.",
+    "lede": "PSA International’s website is the group’s public record: its news, its network and its reports. I manage the site and the articles on it, then carry the stories to social media.",
+    "facts": [["My role", "Website, article and social media manager"], ["For", "PSA International"], ["Channels", "globalpsa.com, Facebook, LinkedIn"]],
+    "sections": [
+      {"heading": "What I look after", "text": ["I lead the technical administration of globalpsa.com and regional sites: content updates, search optimisation and security compliance.", "I manage the articles published there, from port milestones to sustainability commitments, and handle the Facebook and LinkedIn posts that take them further."], "note": "Same story, three readers: someone searching, someone scrolling, and someone checking a fact."},
+      {"heading": "Recent articles", "list": [
+        {"title": "PSA Mumbai Celebrates Record 3 Million TEUs", "url": "https://www.globalpsa.com/psa-mumbai-celebrates-record-3-million-teus/"},
+        {"title": "PSA BDP Commits to Net-Zero by 2050", "url": "https://www.globalpsa.com/psa-bdp-commits-to-net-zero-by-2050-with-science-based-targets-across-its-entire-value-chain/"},
+        {"title": "Baltic Hub Sets New Record, Exceeding 3 Million TEUs in 11 Months", "url": "https://www.globalpsa.com/baltic-hub-sets-new-record-exceeding-3-million-teus-in-11-months/"},
+        {"title": "PSA Singapore Breaks Ground on Tuas Port Phase Two", "url": "https://www.globalpsa.com/psa-singapore-breaks-ground-on-tuas-port-phase-two-to-strengthen-global-trade-connectivity/"}
+      ], "note": "A TEU is one 20-foot container. You learn to count in them."}
+    ],
+    "links": [["Visit globalpsa.com", "https://www.globalpsa.com/"], ["PSA on LinkedIn", "https://www.linkedin.com/company/globalpsa/"], ["PSA on Facebook", "https://www.facebook.com/globalPSA"]]
+  },
+  {
+    "slug": "ai-editorial",
+    "title": "Teaching AI our house style",
+    "summary": "A style guide that AI can follow, so writers draft to spec and catch mistakes before anyone else does.",
+    "lede": "A corporate article has to sound right and be right. I turned our house style into instructions an AI assistant can follow, so the team can draft faster and check more.",
+    "facts": [["My role", "Wrote the style guide and the AI instructions"], ["For", "PSA’s Group Corporate Affairs writers"], ["Used for", "Drafting, checking, video, graphics, monitoring"]],
+    "sections": [
+      {"heading": "The problem", "text": ["Our writers produce articles to the same specification every day. It’s easy to miss a detail, get a fact wrong or claim something we didn’t do, and in corporate news those are the mistakes that matter."], "note": ""},
+      {"heading": "What I made", "text": ["I wrote an article style guide as a reusable AI skill: a set of instructions the assistant loads before it starts. Writers use it to draft to our format, then to check the draft for missing points, wrong facts and claims we can’t support.", "I also use AI for video editing, graphics and social media monitoring, and I’ve trained colleagues across the group on the tools, on prompt writing and on AI ethics."], "note": "The tools include Magnific, Perplexity, n8n and Higgsfield. The list changes; the checks don’t."},
+      {"heading": "What changed", "text": ["The work is quicker and safer. By my own estimate it has saved several hours of work per person, and drafts are checked before they go out."], "note": "That’s an estimate, and it’s marked as one. It would be odd not to, on this page."}
+    ],
+    "links": []
+  },
+  {
+    "slug": "berlayar-explorer",
+    "title": "Berlayar Rise Explorer",
+    "summary": "A 3D model of a public housing estate that hasn’t been built, so buyers can see the view before choosing a flat.",
+    "lede": "People choosing a new HDB flat in Singapore pick from a brochure, years before the building exists. This lets them stand at the window first.",
+    "facts": [["My role", "Concept, design and direction"], ["Built with", "AI coding agents, three.js"], ["Status", "Live, independent project"]],
+    "sections": [
+      {"heading": "What it does", "text": ["The explorer covers all 1,976 flats across the six blocks of Berlayar Rise. You can pick a unit, walk through it, change floors and look out of each window, or set a date and time to see where the sun falls.", "It runs in a browser on a phone or a computer."], "note": "Six blocks, up to 49 storeys. The lifts work too."},
+      {"heading": "How it was made", "text": ["AI agents wrote the code. I decided what it should do and how it should feel, and directed the work.", "The model is based on the published HDB brochure and public map data. Where something is estimated, such as building heights, the app says so."], "note": "It’s an independent project, not an HDB product, and the first screen tells you that."}
+    ],
+    "links": [["Open the explorer", "https://berlayar-rise-explorer.jt-websites.workers.dev/"]]
+  }
+]
