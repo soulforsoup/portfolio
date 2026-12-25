@@ -18,6 +18,7 @@ python3 -m http.server 8000
 | Photos | `content/photographs.json` |
 | Look and layout | `assets/site.css` |
 | Filters, video player, photo viewer | `assets/site.js` |
+| The 3D container yard | `src/yard.js`, then run `sh scripts/build-yard.sh` |
 | Page templates and metadata | `scripts/build.py` |
 
 Then rebuild, check, and commit the generated pages too:
@@ -29,12 +30,14 @@ python3 scripts/check.py
 
 ## Design idea
 
-The site reads like an edited proof. Copy is black on white; notes in blue add a source, a detail or a joke. Keep the jokes in the notes.
+The homepage opens on a 3D container yard: each project is a container, and picking one makes the crane lift it. Yellow opens and closes the site, and each project owns one solid colour (set in `content/work.json`). Every project has one thing to play with. Keep it to one.
 
 ## Notes
 
 - `CNAME` keeps the custom domain. Don't remove it.
 - All original files under `wp-content` are unchanged, so old image links still work.
-- The before-and-after proof in the AI case study is invented and labelled as such.
+- The example sentence in the AI case study is invented and labelled as such.
+- `assets/yard.js` bundles three.js (MIT). If 3D isn’t available, the homepage shows the projects as a plain list.
+- The window views in `assets/work/floor-*.webp` are captured from Berlayar Rise Explorer.
 - Schibsted Grotesk is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`).
 - Photographs and writing belong to their owners. This repository grants no reuse licence for them.

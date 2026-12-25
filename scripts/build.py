@@ -38,9 +38,6 @@ def photo_image(photo, base="", sizes="(max-width:600px) 46vw, (max-width:800px)
 def ext(label, url, cls="link"):
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} {icon("arrow", 13)}</a>'
 
-def note(text, extra=""):
-    return f'<p class="note {extra}">{e(text)}</p>' if text else ""
-
 def nav(base, current):
     links = [("Work", base + "index.html#work", "work"), ("Film", base + "videography/", "video"), ("Photos", base + "photography/", "photo"), ("About", base + "index.html#about", "about")]
     items = "".join(f'<a href="{url}"{" aria-current=" + chr(34) + "page" + chr(34) if key == current else ""}>{name}</a>' for name, url, key in links)
@@ -86,7 +83,7 @@ def shell(title, description, body, page="home", path="", dialogs="", image="wp-
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
-<meta name="theme-color" content="#ffffff"><link rel="canonical" href="{canonical}">
+<meta name="theme-color" content="#ffc917"><link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Justin Tan">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}/{image}"><meta property="og:image:alt" content="{e(image_alt)}">
@@ -116,44 +113,55 @@ def explorer_image(base, name, alt, sizes):
 
 def proof():
     # Invented copy, labelled as such: it shows the kind of check, not a real PSA draft.
-    return '''<figure class="proof"><div class="proof-sheet">
-<p class="proof-label">Before</p>
-<p class="proof-copy">The terminal handled its <mark>highest volume ever<sup>1</sup></mark> <mark>last year<sup>2</sup></mark>, making it the region’s <mark>leading green port<sup>3</sup></mark>.</p>
-<ol class="proof-notes"><li>How much? Add the figure and its source.</li><li>Give the year. Someone will read this in two.</li><li>We can’t support this. Say what was done.</li></ol>
-<p class="proof-label">After</p>
-<p class="proof-copy">The terminal handled 2.1 million containers in 2025, its highest annual total. All of its yard cranes now run on electricity.</p>
-</div><figcaption>An invented example of the checks. Not a real terminal or a PSA draft.</figcaption></figure>'''
+    bits = [("record volumes", "2.1 million containers, its highest total,", "How many? Give the figure."),
+            ("last year", "in 2025", "Which year? This will still be online in two."),
+            ("the region’s leading green port", "running all its yard cranes on electricity", "Can we prove that? Say what was done instead.")]
+    b = [f'<span class="claim" role="button" tabindex="0" data-fix="{e(f)}" data-why="{e(y)}">{e(t)}</span>' for t, f, y in bits]
+    return f'''<div class="demo proof" data-proof><p class="demo-task">Three claims here wouldn’t pass. Tap each one.</p>
+<p class="proof-copy">The terminal handled {b[0]} {b[1]} and is now {b[2]}.</p>
+<p class="proof-why" aria-live="polite">Nothing checked yet.</p>
+<div class="demo-foot"><span class="proof-score">0 of 3 fixed</span><button class="demo-button" data-reset hidden>Start again</button></div>
+<p class="demo-small">An invented example, not a real terminal or a PSA draft.</p></div>'''
 
-def visual(slug, base, large=False):
-    if slug == "globalpsa":
-        return photo_image(PHOTOS[3], base, sizes="(max-width:760px) 100vw, 1200px")
-    if slug == "ai-editorial":
-        return proof()
-    return explorer_image(base, "explorer-estate", "The explorer’s 3D view of Berlayar Rise, with six tall blocks, roads, trees and a panel for choosing a flat", "(max-width:760px) 100vw, 1200px" if large else "(max-width:760px) 100vw, 600px")
+def teu_demo():
+    ring = 2 * 3.14159265 * 150
+    return f'''<div class="demo teu" data-teu><svg viewBox="0 0 360 360" role="img" aria-label="A ring around the Earth, filled by the line of containers">
+<circle cx="180" cy="180" r="128" class="globe"/><path class="globe-lines" d="M52 180h256M180 52v256M180 52c-86 60-86 196 0 256M180 52c86 60 86 196 0 256M72 112c60 34 156 34 216 0M72 248c60-34 156-34 216 0"/>
+<circle cx="180" cy="180" r="150" class="ring-bg"/><circle cx="180" cy="180" r="150" class="ring" stroke-dasharray="{ring:.1f}" stroke-dashoffset="{ring * (1 - .4535):.1f}" transform="rotate(-90 180 180)"/></svg>
+<div><p class="demo-task">PSA Mumbai handled a record 3 million TEUs in 2026. How far is that, end to end?</p>
+<p class="big"><output data-km>18,174</output> km</p><p><output data-pct>45</output>% of the way round the Earth</p>
+<label for="teu-range"><output data-n>3,000,000</output> TEUs</label><input id="teu-range" type="range" min="0" max="3000000" step="10000" value="3000000">
+<p class="demo-small">1 TEU is a 20-foot container, 6.058 m long. <a href="https://www.globalpsa.com/psa-mumbai-celebrates-record-3-million-teus/" target="_blank" rel="noopener noreferrer">Read the article</a></p></div></div>'''
+
+FLOORS = sorted(int(p.stem[-2:]) for p in (ROOT / "assets/work").glob("floor-*.webp"))
+def floor_demo(base=""):
+    imgs = "".join(f'<img src="{base}assets/work/floor-{n:02d}.webp" width="920" height="590" alt="{"The modelled view from a south-facing living room window on storey " + str(n) if n == 5 else ""}" loading="lazy" decoding="async"{" class=" + chr(34) + "on" + chr(34) if n == 5 else ""} data-floor="{n}">' for n in FLOORS)
+    return f'''<div class="demo floors" data-floors><div class="window">{imgs}<p class="storey" aria-hidden="true"><b data-storey>5</b> storey</p></div>
+<label for="floor-range">Take the lift. Same flat, higher floor.</label><input id="floor-range" type="range" min="0" max="{len(FLOORS) - 1}" value="0" aria-valuetext="Storey 5"></div>'''
+
+def demo(slug, base=""):
+    return {"globalpsa": teu_demo, "ai-editorial": proof, "berlayar-explorer": lambda: floor_demo(base)}[slug]()
 
 def home_page():
-    works = "".join(
-        f'''<article class="work work-{w["slug"]}">{'<div class="work-visual">' + visual(w["slug"], "") + "</div>"}
-<div class="work-copy"><h3><a href="work/{w["slug"]}/">{e(w["title"])}</a></h3><p>{e(w["summary"])}</p></div></article>''' for w in WORK)
+    tabs = "".join(f'<button data-box="{e(w["box"])}" data-color="{w["color"]}" style="--c:{w["color"]}" aria-pressed="{"true" if i == 0 else "false"}">{e(w["short"])}</button>' for i, w in enumerate(WORK))
+    cards = "".join(f'<div class="card" data-card><p>{e(w["summary"])}</p><a href="work/{w["slug"]}/">Read the case study {icon("right", 18)}</a></div>' for w in WORK)
+    projects = "".join(f'''<section class="project" style="--c:{w["color"]}" aria-labelledby="p-{w["slug"]}"><div class="wrap project-in"><div class="project-copy"><h2 id="p-{w["slug"]}">{e(w["title"])}</h2><p>{e(w["lede"])}</p><a class="more" href="work/{w["slug"]}/">Read the case study {icon("right", 18)}</a></div>{demo(w["slug"])}</div></section>''' for w in WORK)
     films = "".join(video_card(next(v for v in VIDEOS if v["id"] == i), compact=True) for i in HOME["film"]["featured"])
-    jobs = "".join(
-        f'''<article class="job"><p class="dates">{e(j["dates"])}</p><div><h3>{e(j["title"])}</h3><p class="job-role">{e(j["role"])}</p><p>{e(j["text"])}</p></div>{note(j["note"])}</article>''' for j in HOME["experience"])
+    jobs = "".join(f'''<article class="job"><p class="dates">{e(j["dates"])}</p><div><h3>{e(j["title"])}</h3><p class="job-role">{e(j["role"])}</p></div><p>{e(j["text"])}</p></article>''' for j in HOME["experience"])
     study = "".join(f'<li><strong>{e(s["title"])}</strong><br>{e(s["place"])}</li>' for s in HOME["education"])
-    strip = "".join(f'<a href="photography/#{PHOTOS[n-1]["id"]}">{photo_image(PHOTOS[n-1], sizes="(max-width:760px) 50vw, 25vw")}</a>' for n in (30, 47, 25, 23))
-    first, second = HOME["headline"].split(". ", 1)
-    body = f'''<section class="wrap hero" aria-labelledby="hero-heading"><div>
-<h1 id="hero-heading">{e(first)}. <span class="swipe">{e(second)}</span></h1>
-<p class="lede">{e(HOME["intro"])}</p>
-<p class="links"><a class="button" href="#work">See the work</a>{ext("LinkedIn", HOME["socials"][0]["url"])}</p></div>
-<div class="hero-side"><picture><source type="image/webp" srcset="assets/images/justin-portrait-480.webp 480w, assets/images/justin-portrait-960.webp 960w" sizes="(max-width:760px) 60vw, 28vw"><img src="wp-content/uploads/2022/07/20220716221551_JTN06180-scaled.jpg" width="1707" height="2560" alt="Justin Tan, smiling, in a dark shirt" fetchpriority="high"></picture>{note(HOME["heroNote"])}</div></section>
-<section class="wrap section" id="work" aria-labelledby="work-title"><h2 id="work-title">Selected work</h2><div class="works">{works}</div></section>
-<section class="tint" aria-labelledby="film-title"><div class="wrap section"><div class="split"><div><h2 id="film-title">{e(HOME["film"]["title"])}</h2><p class="lede">{e(HOME["film"]["text"])}</p></div>{note(HOME["film"]["note"])}</div>
-<div class="films">{films}</div><p class="links"><a class="link" href="videography/">See all {len(VIDEOS)} films</a></p></div></section>
+    body = f'''<section class="yard" aria-labelledby="hero-heading"><canvas aria-hidden="true"></canvas><div class="wrap yard-in">
+<div class="yard-head"><h1 id="hero-heading">{e(HOME["headline"])}</h1><p class="lede">{e(HOME["intro"])}</p></div>
+<div class="yard-pick"><div class="tabs" role="group" aria-label="Pick a container to see the project">{tabs}</div>{cards}</div></div></section>
+<div id="work">{projects}</div>
+<section class="dark" aria-labelledby="film-title"><div class="wrap section"><h2 id="film-title">{e(HOME["film"]["title"])}</h2><p class="lede">{e(HOME["film"]["text"])}</p>
+<div class="films">{films}</div><a class="more" href="videography/">See all {len(VIDEOS)} films {icon("right", 18)}</a></div></section>
 <section class="wrap section" id="experience" aria-labelledby="exp-title"><h2 id="exp-title">Experience</h2>{jobs}</section>
-<section class="wrap section" id="about" aria-labelledby="about-title"><div class="split"><div><h2 id="about-title">About me</h2>{"".join(f'<p class="lede">{e(p)}</p>' for p in HOME["about"])}<ul class="study">{study}</ul>
-<details><summary>{e(HOME["easterEgg"]["title"])}</summary><p>{e(HOME["easterEgg"]["text"])}</p></details></div>{note(HOME["aboutNote"])}</div>
-<div class="strip">{strip}</div><p class="links"><a class="link" href="photography/">See {len(PHOTOS)} photographs</a></p></section>'''
-    return shell("Justin Tan: corporate communications, digital and AI", HOME["description"], body, dialogs=video_dialog())
+<section class="about" id="about" aria-labelledby="about-title"><div class="wrap section about-in"><picture><source type="image/webp" srcset="assets/images/justin-portrait-480.webp 480w, assets/images/justin-portrait-960.webp 960w" sizes="(max-width:760px) 90vw, 40vw"><img src="wp-content/uploads/2022/07/20220716221551_JTN06180-scaled.jpg" width="1707" height="2560" alt="Justin Tan, smiling, in a dark shirt" loading="lazy"></picture>
+<div><h2 id="about-title">About me</h2>{"".join(f'<p class="lede">{e(p)}</p>' for p in HOME["about"])}<ul class="study">{study}</ul>
+<a class="more" href="photography/">See my photographs {icon("right", 18)}</a>
+<details><summary>{e(HOME["easterEgg"]["title"])}</summary><p>{e(HOME["easterEgg"]["text"])}</p></details></div></div></section>
+<script type="module" src="assets/yard.js"></script>'''
+    return shell("Justin Tan: corporate communications, digital and AI", HOME["description"], body, dialogs=video_dialog(), image="assets/work/yard.jpg", image_alt="A stack of shipping containers labelled with Justin Tan’s projects")
 
 def work_page(index):
     w, base = WORK[index], "../../"
@@ -164,16 +172,19 @@ def work_page(index):
         copy = "".join(f"<p>{e(p)}</p>" for p in s.get("text", []))
         if "list" in s:
             copy += '<ul class="articles">' + "".join(f'<li>{ext(a["title"], a["url"], "article-link")}</li>' for a in s["list"]) + "</ul>"
-        parts.append(f'<section class="case-part split"><div><h2>{e(s["heading"])}</h2>{copy}</div>{note(s["note"])}</section>')
-    if w["slug"] == "berlayar-explorer":
-        parts.insert(1, '<div class="case-visual">' + explorer_image(base, "explorer-flat", "Inside a 30th-storey flat in the explorer, looking out of the living room window, with a floor plan and a storey slider", "(max-width:760px) 100vw, 1200px") + "</div>")
-    links = f'<p class="links">{"".join(ext(a, b) for a, b in w["links"])}</p>' if w["links"] else ""
-    body = f'''<article class="wrap case"><header><h1>{e(w["title"])}</h1><p class="lede">{e(w["lede"])}</p>{links}</header>
-<div class="case-visual">{visual(w["slug"], base, True)}</div><dl class="facts">{facts}</dl>{"".join(parts)}
-<p class="next">Next: <a href="../{following["slug"]}/">{e(following["title"])}</a></p></article>'''
-    img = {"globalpsa": (PHOTOS[3]["original"], PHOTOS[3]["alt"]), "berlayar-explorer": ("assets/work/explorer-estate-1440.webp", "Berlayar Rise Explorer")}.get(w["slug"])
-    extra = {"image": img[0], "image_alt": img[1]} if img else {}
-    return shell(w["title"] + " | Justin Tan", w["summary"], body, "work", f'work/{w["slug"]}/', **extra)
+        parts.append(f'<section class="case-part"><h2>{e(s["heading"])}</h2><div>{copy}</div></section>')
+    big = "(max-width:760px) 100vw, 1200px"
+    if w["slug"] == "globalpsa":
+        picture = f'<div class="wrap case-visual">{photo_image(PHOTOS[3], base, sizes=big)}</div>'
+    elif w["slug"] == "berlayar-explorer":
+        picture = f'<div class="wrap case-visual">{explorer_image(base, "explorer-estate", "The explorer’s 3D view of Berlayar Rise, with tall blocks, roads, trees and a panel for choosing a flat", big)}</div>'
+    else:
+        picture = ""
+    links = f'<p class="links">{"".join(ext(a, b, "more") for a, b in w["links"])}</p>' if w["links"] else ""
+    body = f'''<article><header class="project case-top" style="--c:{w["color"]}"><div class="wrap project-in"><div class="project-copy"><h1>{e(w["title"])}</h1><p>{e(w["lede"])}</p>{links}</div>{demo(w["slug"], base)}</div></header>
+<div class="wrap"><dl class="facts">{facts}</dl>{"".join(parts)}</div>{picture}
+<a class="next" style="--c:{following["color"]}" href="../{following["slug"]}/"><span class="wrap">Next: {e(following["title"])} {icon("right", 30)}</span></a></article>'''
+    return shell(w["title"] + " | Justin Tan", w["summary"], body, "work", f'work/{w["slug"]}/', image="assets/work/yard.jpg", image_alt="A stack of shipping containers labelled with Justin Tan’s projects")
 
 def video_page():
     body = f'''<section class="wrap page-top"><h1>Film</h1><p class="lede">Brand films, event teasers, documentaries and a camper van trip through Australia.</p></section>
